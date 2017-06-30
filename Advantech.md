@@ -2,4 +2,4 @@
 
 ### FWA-3230A
 
-Data sheet: 
+Data sheet: [[/datasheets/FWA-3230A.pdf]]
