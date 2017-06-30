@@ -12,6 +12,32 @@
    * 6xGE Intel I210 on-board NICs, labeled 1 through 6
    * 2xPCIe 3.0 x8 mezzanine slots
 
+##### PCI address assignments
+
+GE Ports
+
+|Label | PCI     | Linux name | 
+|:----:|---------|:----------:|
+|    1 | 07:00.0 | enp7s0     |
+|    2 | 08:00.0 | enp8s0     |
+|    3 | 09:00.0 | enp9s0     |
+|    4 | 10:00.0 | enp10s0    |
+|    5 | 11:00.0 | enp11s0    |
+|    6 | 12:00.0 | enp12s0    |
+|Mgmt0 | 13:00.0 | enp13s0    |
+|Mgmt1 | 14:00.0 | enp14s0    |
+
+In some models of the FWA-3230A, the addresses start at ```06:00.0```
+
+The PCI address assignments for the mezzanine slots depend on the type of NIC. For a dual-port 10GE card in the first slot, the assignments are
+
+|Label | PCI     | Linux name | 
+|:----:|---------|:----------:|
+| 1    | 03:00.0 | enp3s0f0   |
+| 2    | 03:00.1 | enp4s0f1   |
+
+The Linux interface names displayed in these tables are derived from the PCI address if the "predictable network interface names" feature is activated.
+
 #### Management access
 
 The BMC is only accessible through the port Mgmt0. By default, this port only performs IPv6 SLAAC, i.e, IPv4 is disabled. For the initial setup, one can proceed as follows.
@@ -81,4 +107,11 @@ ipmitool -H <adress> -U admin -P admin -I lanplus mc reset cold
    * Access the BIOS via SOL as described above
    * Advanced/Network Stack -> enable
    * Advanced/IPv6 PXE support -> disable
+   * Save&Exit
+   * Re-enter BIOS
+   * Boot->Boot Option #1-> select interface to perform PXE on
+   * Save&Exit
 
+While the BIOS will cycle through all interfaces for booting, it will take a long time if a device at the end of the list is used. It is recommended to select the proper device as boot option #1.
+
+At this point, the ALX software can be installed by proceeding according to the documentation.
