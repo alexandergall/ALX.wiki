@@ -45,22 +45,40 @@ Default username/password is ```admin/admin```
 
    * ```ipmitool```
 
-     ```ipmitool -H <ipv6-global-adress> -U admin -P admin -I lanplus sol set non-volatile-bit-rate 115.2```
-     ```ipmitool -H <ipv6-global-adress> -U admin -P admin -I lanplus sol set volatile-bit-rate 115.2```
+     ```
+     ipmitool -H <ipv6-global-adress> -U admin -P admin -I lanplus <IPMI command>
+     ```
+     For example, to start the IPMI shell:
+     ```
+     ipmitool -H <ipv6-global-adress> -U admin -P admin -I lanplus shell
+     ```
+   * Web browser: ```http://[<ipv6-global-address>]/```
 
-     Access serial console (SOL, Serial Over LAN)
-     ```ipmitool -H <ipv6-global-adress> -U admin -P admin -I lanplus sol activate```
+##### BMC IP configuration
 
-     IPMI shell
-     ```ipmitool -H <ipv6-global-address> -U admin -P admin -I lanplus shell```
+The default IPv6-only configuration can be changed to suit your needs, but note that enabling DHCP for IPv4 unconditionally disables IPv6 SLAAC. In that case, IPv6 can only be used either with static configuration or DHCPv6.
 
-   * Web brwoser: ```http://[<ipv6-global-address>]/```
+##### Access to the console
 
-NOTE: enabling DHCP for IPv4 unconditionally disables IPv6 SLAAC. The only dual-stack option is to use DHCP for IPv6 as well.
+The console can be accessed either through the physical console port or the IPMI "Serial Over LAN" (SOL) feature. Console access is not possible through the BMC web-gui.
 
+To access the console with SOL, set the baud rate to 115200 with the following commands:
+```
+ipmitool -H <dress> -U admin -P admin -I lanplus sol set non-volatile-bit-rate 115.2
+ipmitool -H <adress> -U admin -P admin -I lanplus sol set volatile-bit-rate 115.2
+```
+This needs to be done only once. The console can then be accessed with
+```
+ipmitool -H <adress> -U admin -P admin -I lanplus sol activate
+```
+It may happen that the console doesn't show any activity. In that case, perform a cold reset of the BMC with
+```
+ipmitool -H <adress> -U admin -P admin -I lanplus mc reset cold
+```  
 ##### Prepare PXE boot
 
    * Issue ```power reset``` via IPMI
    * Access the BIOS via SOL as described above
    * Advanced/Network Stack -> enable
    * Advanced/IPv6 PXE support -> disable
+
